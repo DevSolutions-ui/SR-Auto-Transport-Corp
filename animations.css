@@ -1,0 +1,105 @@
+/* Compositor-Only Motion, Scroll Reveals & Reduced Motion Guard */
+
+/* Hero Staggered Entrance */
+.hero-enter {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.9s var(--ease-out-expo) var(--enter-delay, 0s) forwards;
+}
+
+.hero__headline .line-inner {
+  transform: translateY(108%);
+  animation: lineSlideUp 0.95s var(--ease-out-expo) 0.16s forwards;
+}
+
+.hero__headline .line-mask:nth-child(2) .line-inner {
+  animation-delay: 0.28s;
+}
+
+.scroll-cue__bar {
+  animation: scrollTrack 2.2s var(--ease-out-expo) infinite;
+}
+
+/* Progressive-Enhancement Scroll Reveals
+   Content remains visible when JS is unavailable; .js-ready enables reveal choreography. */
+.js-ready .reveal-up {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-expo) var(--reveal-delay, 0s),
+    transform var(--duration-slow) var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+
+.js-ready .reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .reveal-mask {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 0.9s var(--ease-out-expo) var(--reveal-delay, 0s),
+    transform 0.9s var(--ease-out-expo) var(--reveal-delay, 0s);
+}
+
+.js-ready .reveal-mask.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Image hover subtlety */
+.media-frame__img,
+.truck__img {
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.media-frame:hover .media-frame__img {
+  transform: scale(1.035);
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineSlideUp {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollTrack {
+  0% {
+    transform: translateX(-18px);
+  }
+  65% {
+    transform: translateX(48px);
+  }
+  100% {
+    transform: translateX(48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero__headline .line-inner,
+  .js-ready .reveal-up,
+  .js-ready .reveal-mask {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .scroll-cue__bar {
+    animation: none !important;
+    transform: translateX(12px);
+  }
+}

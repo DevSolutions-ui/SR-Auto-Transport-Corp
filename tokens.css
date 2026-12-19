@@ -1,0 +1,44 @@
+/* Design Tokens — SR Auto Transport Corp */
+:root {
+  /* Palette */
+  --color-black: #151515;
+  --color-black-deep: #101010;
+  --color-surface-dark: #1d1d1c;
+  --color-white: #f5f3ee;
+  --color-surface-warm: #eae6dc;
+  --color-yellow: #e9b72f;
+  --color-yellow-hover: #f2c442;
+  --color-grey: #777777;
+  --color-grey-prose: #4f4d47; /* WCAG AA >= 7:1 on #F5F3EE */
+  --color-grey-on-dark: #b5b2a9; /* WCAG AA >= 7:1 on #151515 */
+  --color-error: #f87171;
+  --color-success: #e9b72f;
+
+  /* Hairlines */
+  --line-dark: rgba(21, 21, 21, 0.14);
+  --line-dark-strong: rgba(21, 21, 21, 0.32);
+  --line-light: rgba(245, 243, 238, 0.15);
+  --line-light-strong: rgba(245, 243, 238, 0.34);
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1360px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-pad: clamp(4.75rem, 9vw, 8.75rem);
+  --header-height: 76px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 180ms;
+  --duration-mid: 380ms;
+  --duration-slow: 820ms;
+
+  /* Geometric Motif — chamfered industrial corners */
+  --chamfer-sm: 10px;
+  --chamfer-lg: 28px;
+}
