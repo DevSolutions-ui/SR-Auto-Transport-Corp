@@ -7,6 +7,7 @@ import { initAnimations } from './animations.js';
 import { initTruckShowcase } from './truck-showcase.js';
 import { initContactForm } from './contact-form.js';
 import { initChatbot } from './chatbot.js';
+initChatbot();
 
 function bootstrap() {
   initNavigation();
