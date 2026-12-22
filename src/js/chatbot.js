@@ -4,6 +4,7 @@
  * To change an answer, edit the TOPICS list below.
  */
 
+(() => {
 const WELCOME_MESSAGE =
   'Welcome to SR Auto Transport Corp. Ask me about our 2021 International LT625 LT, Class 8 capability, HazMat authorization, or how to reach Steven K Robelia.';
 
@@ -52,12 +53,12 @@ const TOPICS = [
 
 const FALLBACK = `I don't have that information. Please call ${PHONE} or email ${EMAIL}.`;
 
-export function getReply(text) {
+function getReply(text) {
   const found = TOPICS.filter((topic) => topic.match.test(text));
   return found.length ? found.slice(0, 2).map((t) => t.reply).join(' ') : FALLBACK;
 }
 
-export function initChatbot() {
+function initChatbot() {
   const toggleBtn = document.getElementById('chatToggleBtn');
   const closeBtn = document.getElementById('chatCloseBtn');
   const panel = document.getElementById('chatPanel');
@@ -174,3 +175,6 @@ export function initChatbot() {
     });
   });
 }
+
+initChatbot();
+})();
