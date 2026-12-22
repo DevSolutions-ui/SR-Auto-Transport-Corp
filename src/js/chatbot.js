@@ -1,10 +1,61 @@
 /**
- * SR Auto Transport Corp — Virtual Assistant Chatbot Module (Vanilla ES6+)
- * Connects to server-side /api/chat powered by Gemini API.
+ * SR Auto Transport Corp — Virtual Assistant (Vanilla ES6+)
+ * Runs fully in the browser: no server or API key needed.
+ * To change an answer, edit the TOPICS list below.
  */
 
 const WELCOME_MESSAGE =
   'Welcome to SR Auto Transport Corp. Ask me about our 2021 International LT625 LT, Class 8 capability, HazMat authorization, or how to reach Steven K Robelia.';
+
+const PHONE = '(731) 733-3446';
+const EMAIL = 'srautotransport1@yahoo.com';
+const ADDRESS = '806 E White Oak St, Decaturville, TN 38329, USA';
+
+const TOPICS = [
+  {
+    match: /\b(contact|call|phone|number|e-?mail|reach|steven|robelia|owner|rabta)\b/i,
+    reply: `You can reach Steven K Robelia at ${PHONE} or ${EMAIL}.`,
+  },
+  {
+    match: /\b(haz-?mat|hazardous|dangerous)\b/i,
+    reply: 'Yes. SR Auto Transport Corp is authorized to transport hazardous materials.',
+  },
+  {
+    match: /\b(truck|lt625|international|tractor|sleeper|equipment|specs?)\b/i,
+    reply: 'Our truck is a 2021 International LT625 LT, a Class 8 heavy-duty sleeper tractor built for long-distance highway haulage.',
+  },
+  {
+    match: /\b(class ?8|weight|gvwr|capacity|capability|heavy)\b/i,
+    reply: 'We operate in Class 8: 33,001 lb (14,969 kg) and above.',
+  },
+  {
+    match: /\b(where|address|location|located|based|office|kahan)\b/i,
+    reply: `We are based at ${ADDRESS}.`,
+  },
+  {
+    match: /\b(quote|price|pricing|rates?|cost|book|booking|hire|load|shipment|freight)\b/i,
+    reply: `For rates and availability, please call ${PHONE} or email ${EMAIL} with your pickup, delivery, date and cargo details.`,
+  },
+  {
+    match: /\b(services?|transport|company|about you|business)\b/i,
+    reply: 'SR Auto Transport Corp provides commercial highway freight transportation, Class 8 trucking and HazMat-authorized operations from Decaturville, Tennessee.',
+  },
+  {
+    match: /^(hi|hello|hey|salam|assalam)\b/i,
+    reply: 'Hello! What would you like to know about our truck, services or contact details?',
+  },
+  {
+    match: /\b(thanks?|thank you|shukriya)\b/i,
+    reply: 'You are welcome!',
+  },
+];
+
+const FALLBACK = `I don't have that information. Please call ${PHONE} or email ${EMAIL}.`;
+
+export function getReply(text) {
+  const found = TOPICS.filter((topic) => topic.match.test(text));
+  return found.length ? found.slice(0, 2).map((t) => t.reply).join(' ') : FALLBACK;
+}
 
 export function initChatbot() {
   const toggleBtn = document.getElementById('chatToggleBtn');
@@ -18,7 +69,6 @@ export function initChatbot() {
 
   if (!toggleBtn || !panel || !messagesEl || !form || !input || !sendBtn) return;
 
-  const history = [];
   let isSending = false;
 
   const appendMessage = (role, text, extraClass = '') => {
@@ -93,7 +143,7 @@ export function initChatbot() {
     }
   });
 
-  const sendMessage = async (rawText) => {
+  const sendMessage = (rawText) => {
     const text = rawText.trim();
     if (!text || isSending) return;
 
@@ -101,49 +151,15 @@ export function initChatbot() {
     sendBtn.disabled = true;
     input.value = '';
     appendMessage('user', text);
-
     const typingNode = appendTyping();
 
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          history: history.slice(-10),
-        }),
-      });
-
-      const contentType = response.headers.get('content-type') || '';
-      const data = contentType.includes('application/json')
-        ? await response.json().catch(() => ({}))
-        : { error: 'Backend /api/chat route is not running or returned HTML.' };
-
+    window.setTimeout(() => {
       typingNode.remove();
-
-      if (!response.ok || typeof data.reply !== 'string') {
-        const errMsg =
-          typeof data.error === 'string'
-            ? data.error
-            : 'Unable to get a response right now. Please call (731) 733-3446 or email srautotransport1@yahoo.com.';
-        appendMessage('error', errMsg);
-        return;
-      }
-
-      history.push({ role: 'user', text });
-      history.push({ role: 'assistant', text: data.reply });
-      appendMessage('assistant', data.reply);
-    } catch {
-      typingNode.remove();
-      appendMessage(
-        'error',
-        'Network error reaching the assistant. You can call Steven K Robelia directly at (731) 733-3446.'
-      );
-    } finally {
+      appendMessage('assistant', getReply(text));
       isSending = false;
       sendBtn.disabled = false;
       input.focus();
-    }
+    }, 450);
   };
 
   form.addEventListener('submit', (event) => {
